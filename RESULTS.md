@@ -44,3 +44,17 @@ Whether that run skipped the jobs API is not visible in the log; unit tests cove
 
 The first `workflow_run` bridge run ([43229074809](https://github.com/chihsuan-sandbox/fork-ci-sandbox/actions/runs/43229074809))
 failed before any job started, minutes after this organization was created. Later runs of the same file passed.
+
+## Update, 2026-11-14
+
+The branch is rebased onto #1514 and pinned at [`bb65a94`](https://github.com/chihsuan/infrastructure-actions/tree/bb65a94d387f93ebd0b995ed3f077abf3abfc90e/fork-ci).
+`bb65a94` keeps a job row when its annotations cannot be read and sanitizes the title like the table.
+The fork run was rerun as attempt 2.
+
+| Run | Trigger | Result |
+|---|---|---|
+| [43614500139](https://github.com/chihsuan-sandbox/fork-ci-sandbox/actions/runs/43614500139) | manual, attempt 2 completed | 1 written, new check [132506524342](https://github.com/chihsuan-sandbox/fork-ci-sandbox/runs/132506524342) with the same three jobs |
+| [43614556740](https://github.com/chihsuan-sandbox/fork-ci-sandbox/actions/runs/43614556740) | manual, nothing changed | 0 written |
+
+The unchanged run now writes nothing, as expected with #1514.
+The title now names ``weird `name` | @example`` first, because attempt 2 returned the jobs in a different order.
