@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: chihsuan/infrastructure-actions/fork-ci@e0627a9a0decef769f41b730cba478344d874435 # fork-ci-job-details
+      - uses: chihsuan/infrastructure-actions/fork-ci@bb65a94d387f93ebd0b995ed3f077abf3abfc90e # fork-ci-job-details
         with:
           workflow: ci.yml
           check-name: CI (fork)
